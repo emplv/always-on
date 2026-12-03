@@ -2,7 +2,7 @@
 
 Downloads for every version: [alwayson.emplv.com/changelog](https://alwayson.emplv.com/changelog).
 
-## Unreleased
+## 1.3 (30 November 2026)
 
 - Battery and heat stops for "Keep awake with lid closed": on battery below 10%, or when the
   Mac gets seriously hot, a closed Mac goes to sleep, and the panel says why. Needs no new
