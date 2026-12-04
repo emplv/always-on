@@ -121,8 +121,13 @@ folder, so new `.swift` files there are picked up by both Xcode and `build.sh`.
 ./release.sh                 # -> build/AlwaysOn-<version>.dmg, Developer ID signed + notarized
 ./release.sh --lite          # -> build/AlwaysOn-Lite-<version>.dmg
 ./release.sh --no-notarize   # signed only; Gatekeeper blocks it on other Macs
-PUBLISH_HOST=user@host ./publish.sh   # upload both to alwayson.emplv.com/downloads
+PUBLISH_HOST=user@host ./publish.sh   # upload both to alwayson.emplv.com/downloads,
+                                      # then create the GitHub release v<version>
 ```
+
+`publish.sh` takes the release notes from the version's `## <version>` section in
+`CHANGELOG.md`, tags the pushed release commit, and attaches both DMGs. It needs `gh` logged in,
+and it checks all of that before it uploads anything.
 
 Needs a "Developer ID Application" certificate in the keychain (override with `SIGN_ID`) and,
 once, a notarytool profile (override the name with `NOTARY_PROFILE`), which prompts for an
